@@ -10,7 +10,13 @@
   <meta property="og:title" content="Christmas 2026 · CREW Club DGIST">
   <meta property="og:description" content="The gift of love. The promise of peace. A Christmas greeting from CREW Club DGIST.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://geraldselasie.github.io/CREW-Club/">
+  <meta property="og:image" content="https://geraldselasie.github.io/CREW-Club/assets/christmas-share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Merry Christmas from CREW Club DGIST, with a star shining above Bethlehem.">
   <title>Christmas 2026 · CREW Club DGIST</title>
+  <link rel="canonical" href="https://geraldselasie.github.io/CREW-Club/">
   <link rel="icon" href="./assets/star.png" type="image/png">
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./site.js"></script>
@@ -39,7 +45,7 @@
           <button type="button" data-lang-choice="ko" lang="ko" aria-pressed="false">한국어</button>
         </div>
         <button class="menu-button" type="button" aria-controls="site-nav" aria-expanded="false"
-          aria-label="Navigation menu" data-ko-label="메뉴 열기 및 닫기">
+          aria-label="Navigation menu" data-ko-label="탐색 메뉴">
           <span></span><span></span>
         </button>
       </div>
@@ -86,12 +92,16 @@
           <a class="hero-scroll" href="#christmas" aria-label="Scroll to the Christmas story" data-ko-label="크리스마스 이야기로 이동">
             <span data-ko="크리스마스 이야기">The Christmas story</span><i aria-hidden="true"></i>
           </a>
+          <div class="hero-quick-links">
+            <a href="#gathering-details" data-ko="주일 예배">Sunday worship</a>
+            <a href="#message-form" data-ko="기도 요청">Prayer requests</a>
+          </div>
         </div>
       </div>
     </section>
 
     <section id="christmas" class="section christmas-section" aria-labelledby="christmas-title">
-      <div class="shell editorial-grid">
+      <div class="shell">
         <div class="editorial-copy reveal">
           <p class="section-kicker"><span class="spark" aria-hidden="true">✧</span><span data-ko="크리스마스의 의미">The meaning of Christmas</span></p>
           <h2 id="christmas-title" class="display-heading">
@@ -100,81 +110,106 @@
           </h2>
           <p class="other-language" lang="ko" data-ko="The gift of love. The promise of peace." data-ko-lang="en">사랑의 선물, 평화의 약속</p>
           <p class="section-lede" data-ko="크리스마스의 중심에는 예수 그리스도의 탄생이 있습니다.">At the heart of Christmas is the birth of Jesus Christ.</p>
-          <p data-ko="예수님의 탄생은 하나님께서 약속을 이루시고 우리를 향한 사랑을 보여 주신 사건입니다. 약속하신 메시아이자 평강의 왕이신 예수님은 우리를 하나님과 화목하도록 초대하시는 구원자로 오셨습니다.">In the birth of Jesus, God fulfilled His promise and showed His love for us. Jesus came as the Saviour, the promised Messiah and Prince of Peace, inviting us to be reconciled to God.</p>
-          <p data-ko="하나님께서 우리 가까이 오셨습니다. 상처 입은 세상에 소망이 찾아오고, 어둠 속에 빛이 비치며, 예수 그리스도를 통해 하나님의 사랑이 드러났습니다.">God came near. Hope entered a broken world, light shone in the darkness, and God's love was revealed through His Son.</p>
-          <p class="key-line" data-ko="크리스마스는 하나님께서 우리에게 주신 선물, 예수님을 기뻐하는 날입니다.">Christmas is about Jesus, the gift God gave to us.</p>
         </div>
-        <figure class="nativity reveal">
-          <div class="photo-frame">
-            <img src="./assets/nativity.webp" alt="Mary holds the swaddled infant Jesus as Joseph looks on in warm light." data-ko-alt="따뜻한 빛 아래 마리아가 포대기에 싸인 아기 예수님을 안고 있고, 요셉이 곁에서 바라봅니다." width="900" height="900" loading="lazy" decoding="async">
+        <details class="fold reveal" id="christmas-fold" data-desktop-open>
+          <summary class="fold-summary">
+            <span>
+              <strong data-ko="크리스마스 이야기 읽기">Read the Christmas story</strong>
+              <small data-ko="‘평강의 왕’ · 이사야 9장 6절">“Prince of Peace” · Isaiah 9:6</small>
+            </span>
+            <span class="fold-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="fold-panel editorial-grid">
+            <div class="editorial-copy reveal">
+              <p data-ko="하나님은 예수님의 탄생을 통해 약속을 이루시고 우리를 향한 사랑을 보여 주셨습니다. 약속하신 메시아이자 평강의 왕이신 예수님은 우리가 하나님과 화목할 수 있도록 구원자로 오셨습니다.">In the birth of Jesus, God fulfilled His promise and showed His love for us. Jesus came as the Saviour, the promised Messiah and Prince of Peace, so that we could be reconciled to God.</p>
+              <p data-ko="하나님께서 우리 가까이 오셨습니다. 상처 입은 세상에 소망이 찾아오고, 어둠 속에 빛이 비치며, 예수 그리스도를 통해 하나님의 사랑이 드러났습니다.">God came near. Hope entered a broken world, light shone in the darkness, and God's love was revealed through His Son.</p>
+              <p class="key-line" data-ko="크리스마스는 하나님께서 우리에게 주신 선물, 예수님을 기뻐하는 날입니다.">Christmas is about Jesus, the gift God gave to us.</p>
+            </div>
+            <figure class="nativity reveal">
+              <div class="photo-frame">
+                <img src="./assets/nativity.webp" alt="Mary holds the swaddled infant Jesus as Joseph looks on in warm light." data-ko-alt="따뜻한 빛 아래 마리아가 포대기에 싸인 아기 예수님을 안고 있고, 요셉이 곁에서 바라봅니다." width="900" height="900" loading="lazy" decoding="async">
+              </div>
+              <figcaption class="scripture-card">
+                <p class="eyebrow"><a href="https://www.biblegateway.com/passage/?search=Isaiah%209%3A6&amp;version=NKJV" data-ko-href="https://www.bible.com/ko/bible/88/ISA.9.6.KRV" target="_blank" rel="noopener noreferrer" data-ko="이사야 9장 6절 · 개역한글">Isaiah 9:6 · NKJV</a></p>
+                <blockquote data-ko="“평강의 왕”">“Prince of Peace”</blockquote>
+                <p data-ko="이사야는 오실 메시아가 평강으로 다스리실 것을 예언했습니다.">Isaiah points to the promised Messiah, who would reign in peace.</p>
+              </figcaption>
+            </figure>
+            <div class="reading-list reveal">
+              <h3 data-ko="성경에서 더 읽기">Read more in Scripture</h3>
+              <a href="https://www.biblegateway.com/passage/?search=Luke%202%3A10-14&amp;version=NKJV" data-ko-href="https://www.bible.com/bible/88/LUK.2.10-14.KRV" target="_blank" rel="noopener noreferrer">
+                <strong data-ko="누가복음 2장 10–14절">Luke 2:10–14</strong><span data-ko="예수님의 탄생을 알리는 소식">The announcement of Jesus’ birth</span>
+              </a>
+              <a href="https://www.biblegateway.com/passage/?search=John%203%3A16&amp;version=NKJV" data-ko-href="https://www.bible.com/ko/bible/88/JHN.3.16.KRV" target="_blank" rel="noopener noreferrer">
+                <strong data-ko="요한복음 3장 16절">John 3:16</strong><span data-ko="세상을 사랑하시는 하나님">God’s love for the world</span>
+              </a>
+              <a href="https://www.biblegateway.com/passage/?search=Matthew%201%3A21-23&amp;version=NKJV" data-ko-href="https://www.bible.com/ko/bible/88/MAT.1.21-23.KRV" target="_blank" rel="noopener noreferrer">
+                <strong data-ko="마태복음 1장 21–23절">Matthew 1:21–23</strong><span data-ko="예수님의 탄생과 이름에 담긴 뜻">The birth and identity of Jesus</span>
+              </a>
+            </div>
           </div>
-          <figcaption class="scripture-card">
-            <p class="eyebrow"><a href="https://www.biblegateway.com/passage/?search=Isaiah%209%3A6&amp;version=NKJV" target="_blank" rel="noopener noreferrer" data-ko="이사야 9장 6절 · NKJV">Isaiah 9:6 · NKJV</a></p>
-            <blockquote data-ko="“평강의 왕”">“Prince of Peace”</blockquote>
-            <p data-ko="이사야는 오실 메시아가 평강으로 다스리실 것을 예언했습니다.">Isaiah points to the promised Messiah, who would reign in peace.</p>
-          </figcaption>
-        </figure>
-        <div class="reading-list reveal">
-          <h3 data-ko="성경에서 더 읽기">Read the Christmas story</h3>
-          <a href="https://www.biblegateway.com/passage/?search=Luke%202%3A10-14&amp;version=NKJV" target="_blank" rel="noopener noreferrer">
-            <strong data-ko="누가복음 2장 10–14절">Luke 2:10–14</strong><span data-ko="예수님의 탄생을 알리는 소식">The announcement of Jesus’ birth</span>
-          </a>
-          <a href="https://www.biblegateway.com/passage/?search=John%203%3A16&amp;version=NKJV" target="_blank" rel="noopener noreferrer">
-            <strong data-ko="요한복음 3장 16절">John 3:16</strong><span data-ko="세상을 사랑하시는 하나님">God’s love for the world</span>
-          </a>
-          <a href="https://www.biblegateway.com/passage/?search=Matthew%201%3A21-23&amp;version=NKJV" target="_blank" rel="noopener noreferrer">
-            <strong data-ko="마태복음 1장 21–23절">Matthew 1:21–23</strong><span data-ko="예수님의 탄생과 이름에 담긴 뜻">The birth and identity of Jesus</span>
-          </a>
-        </div>
+        </details>
       </div>
     </section>
 
     <section id="crew" class="section crew-section" aria-labelledby="crew-title">
       <div class="shell">
-        <div class="crew-intro">
-          <div class="crew-photo photo-frame reveal">
-            <img src="./assets/fellowship.webp" alt="An illustration of students gathered around an open Bible." data-ko-alt="학생들이 펼쳐진 성경을 중심으로 함께 둘러앉아 있는 모습을 그린 이미지입니다." width="900" height="900" loading="lazy" decoding="async">
-          </div>
-          <div class="editorial-copy reveal">
-            <p class="section-kicker"><span class="spark" aria-hidden="true">✧</span><span data-ko="CREW 소개">Discover CREW</span></p>
-            <h2 id="crew-title" class="display-heading">
-              <span data-ko="단순한 모임을 넘어,">More than a gathering.</span>
-              <em data-ko="그리스도 안에 뿌리내린 공동체">A community rooted in Christ.</em>
-            </h2>
-            <p class="section-lede" data-ko="CREW는 한국인 학생과 국제 학생이 함께하는 DGIST 기독교 공동체입니다.">We’re a Christian fellowship at DGIST for Korean and international students.</p>
-            <p data-ko="CREW(Christian Rooted English Worship)는 함께 하나님을 예배하고, 성경을 공부하며, 기도하는 공동체입니다. 예배와 말씀, 기도와 음악, 교제를 통해 서로를 격려하며 그리스도 안에서 자라갑니다.">CREW (Christian Rooted English Worship) is a fellowship where students come together to worship God, study His Word, pray, and grow in faith. Through worship, Scripture, prayer, music and fellowship, we encourage one another to grow in Christ and live out our faith.</p>
-            <p data-ko="CREW는 DGIST 캠퍼스의 영어 교제 모임으로 시작해 지금은 성광교회 영어 예배 사역으로도 섬기고 있습니다. 학생과 지역 이웃, 처음 방문하는 분 모두 환영합니다.">CREW began as a fellowship of English speakers on the DGIST campus. Today we also serve through Sungkwang Church’s English ministry, where students, neighbours, and first-time visitors are welcome.</p>
-          </div>
+        <div class="editorial-copy reveal">
+          <p class="section-kicker"><span class="spark" aria-hidden="true">✧</span><span data-ko="CREW 소개">Discover CREW</span></p>
+          <h2 id="crew-title" class="display-heading">
+            <span data-ko="단순한 모임을 넘어,">More than a gathering.</span>
+            <em data-ko="그리스도 안에 뿌리내린 공동체">A community rooted in Christ.</em>
+          </h2>
+          <p class="section-lede" data-ko="CREW는 한국 학생과 여러 나라에서 온 학생들이 함께하는 DGIST 기독교 공동체입니다.">We’re a Christian fellowship at DGIST for Korean and international students.</p>
         </div>
 
-        <div class="faith-invitation reveal">
-          <h3 data-ko="신앙이 궁금하신가요?">Curious about faith?</h3>
-          <div>
-            <p data-ko="예수님이나 성경, 일상 속 신앙이 궁금하다면 편하게 질문해 주세요. 기독교를 처음 접하는 분도 함께 배우고 솔직하게 이야기를 나눌 수 있습니다.">Bring your questions about Jesus, the Bible, or what faith looks like in everyday life. Whether you’re new to Christianity or have been exploring it for years, there’s room to learn and talk openly.</p>
+        <details class="fold faith-invitation reveal" id="faith-fold">
+          <summary class="fold-summary">
+            <strong data-ko="신앙이 궁금하신가요?">Curious about faith?</strong>
+            <span class="fold-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="fold-panel">
+            <p data-ko="예수님이나 성경, 일상 속 신앙이 궁금하다면 편하게 질문해 주세요. 기독교를 처음 접하든 오래전부터 궁금해 왔든, 함께 배우고 솔직하게 이야기를 나눌 수 있습니다.">Bring your questions about Jesus, the Bible, or what faith looks like in everyday life. Whether you’re new to Christianity or have been exploring it for years, there’s room to learn and talk openly.</p>
             <p data-ko="DGIST 캠퍼스에서 주중에 모여 식사를 나누고 신앙과 삶에 대해 이야기합니다. 다음 모임은 카카오톡 단체방에서 물어보세요.">At our midweek fellowship on the DGIST campus, we share a meal and talk about faith and life. Ask us about the next gathering in the KakaoTalk group.</p>
             <a class="button button-ink" href="https://invite.kakao.com/tc/sabpC7He5t" target="_blank" rel="noopener noreferrer" data-ko="카카오톡 단체방 참여">Join the KakaoTalk group</a>
           </div>
-        </div>
-
-        <div class="vision reveal">
-          <h3 class="eyebrow" data-ko="우리의 비전">Our vision</h3>
-          <dl class="vision-grid">
-            <div><dt data-ko="지음 받고">Created.</dt><dd data-ko="하나님 안에서 우리 삶의 목적을 발견합니다.">We recognise that our lives have purpose in God.</dd></div>
-            <div><dt data-ko="준비되고">Ready.</dt><dd data-ko="하나님의 부르심에 기꺼이 응답할 마음을 준비합니다.">We prepare our hearts to respond to God’s calling.</dd></div>
-            <div><dt data-ko="세워집니다">Equipped.</dt><dd data-ko="하나님 말씀의 진리와 지혜를 통해 성장합니다.">We grow through the truth and wisdom of God’s Word.</dd></div>
-            <div><dt data-ko="말씀 안에서">In the Word.</dt><dd data-ko="성경은 우리의 믿음과 교제의 기초입니다.">Scripture is the foundation of our faith and fellowship.</dd></div>
-          </dl>
-        </div>
-        <div class="activities reveal">
-          <h3 class="eyebrow" data-ko="우리가 함께하는 일">What we do</h3>
-          <dl class="activities-grid">
-            <div><dt data-ko="예배">Worship</dt><dd data-ko="찬양하고 기도하며 함께 하나님을 예배합니다.">We worship God together through song and prayer.</dd></div>
-            <div><dt data-ko="말씀">The Word</dt><dd data-ko="함께 성경을 읽고 배우며 믿음 안에서 성장합니다.">We study the Bible and grow in understanding and faith.</dd></div>
-            <div><dt data-ko="기도">Prayer</dt><dd data-ko="서로를 위해, 우리 학교와 공동체, 그리고 세상을 위해 기도합니다.">We pray for each other, our university, and the world.</dd></div>
-            <div><dt data-ko="교제">Fellowship</dt><dd data-ko="삶을 나누며 진실한 우정을 쌓고 그리스도 안에서 서로를 격려합니다.">We build friendships, share life, and encourage each other in Christ.</dd></div>
-            <div><dt data-ko="음악">Music</dt><dd data-ko="음악으로 예배하고 서로를 섬기며 격려합니다.">We use music to worship, serve and encourage others.</dd></div>
-          </dl>
-        </div>
+        </details>
+        <details class="fold reveal" id="crew-fold" data-desktop-open>
+          <summary class="fold-summary">
+            <strong data-ko="CREW의 비전과 활동">Our community and what we do</strong>
+            <span class="fold-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="fold-panel">
+            <div class="crew-intro">
+              <div class="crew-photo photo-frame reveal">
+                <img src="./assets/fellowship.webp" alt="An illustration of students gathered around an open Bible." data-ko-alt="학생들이 펼쳐진 성경을 중심으로 함께 둘러앉아 있는 모습을 그린 이미지입니다." width="900" height="900" loading="lazy" decoding="async">
+              </div>
+              <div class="editorial-copy reveal">
+                <p data-ko="CREW(Christian Rooted English Worship)는 함께 하나님을 예배하고, 성경을 공부하며, 기도하는 공동체입니다. 예배와 말씀, 기도와 음악, 교제를 통해 서로를 격려하며 그리스도 안에서 자라갑니다.">CREW (Christian Rooted English Worship) is a fellowship where students come together to worship God, study His Word, pray, and grow in faith. Through worship, Scripture, prayer, music and fellowship, we encourage one another to grow in Christ and live out our faith.</p>
+                <p data-ko="CREW는 DGIST 캠퍼스에서 영어로 교제하는 모임으로 시작했습니다. 지금은 현풍성광교회의 영어 예배도 함께 섬깁니다. 학생과 지역 이웃, 처음 오신 분 모두 환영합니다.">CREW began as an English-speaking fellowship on the DGIST campus. Today we also help serve at Hyeonpung Sung-gwang Church’s English worship gathering. Students, neighbours, and first-time visitors are all welcome.</p>
+              </div>
+            </div>
+            <div class="vision reveal">
+              <h3 class="eyebrow" data-ko="우리의 비전">Our vision</h3>
+              <dl class="vision-grid">
+                <div><dt data-ko="지음 받음">Created.</dt><dd data-ko="하나님 안에서 우리 삶의 목적을 발견합니다.">We recognise that our lives have purpose in God.</dd></div>
+                <div><dt data-ko="준비">Ready.</dt><dd data-ko="하나님의 부르심에 기꺼이 응답할 마음을 준비합니다.">We prepare our hearts to respond to God’s calling.</dd></div>
+                <div><dt data-ko="세워짐">Equipped.</dt><dd data-ko="하나님 말씀의 진리와 지혜를 통해 성장합니다.">We grow through the truth and wisdom of God’s Word.</dd></div>
+                <div><dt data-ko="말씀 안에서">In the Word.</dt><dd data-ko="성경은 우리의 믿음과 교제의 기초입니다.">Scripture is the foundation of our faith and fellowship.</dd></div>
+              </dl>
+            </div>
+            <div class="activities reveal">
+              <h3 class="eyebrow" data-ko="우리가 함께하는 일">What we do</h3>
+              <dl class="activities-grid">
+                <div><dt data-ko="예배">Worship</dt><dd data-ko="찬양하고 기도하며 함께 하나님을 예배합니다.">We worship God together through song and prayer.</dd></div>
+                <div><dt data-ko="말씀">The Word</dt><dd data-ko="함께 성경을 읽고 배우며 믿음 안에서 성장합니다.">We study the Bible and grow in understanding and faith.</dd></div>
+                <div><dt data-ko="기도">Prayer</dt><dd data-ko="서로를 위해, 우리 학교와 공동체, 그리고 세상을 위해 기도합니다.">We pray for each other, our university, our community, and the world.</dd></div>
+                <div><dt data-ko="교제">Fellowship</dt><dd data-ko="삶을 나누며 진실한 우정을 쌓고 그리스도 안에서 서로를 격려합니다.">We build friendships, share life, and encourage each other in Christ.</dd></div>
+                <div><dt data-ko="음악">Music</dt><dd data-ko="음악으로 예배하고 서로를 섬기며 격려합니다.">We use music to worship, serve and encourage others.</dd></div>
+              </dl>
+            </div>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -184,29 +219,41 @@
           <h2 id="events-title" class="display-heading"><span data-ko="CREW의">Past CREW</span> <em data-ko="지난 행사">events.</em></h2>
           <p data-ko="함께 질문하고 이야기하는 자리부터 찬양과 음악을 나누는 시간까지, DGIST에서 함께한 모임을 소개합니다.">A look back at the conversations, worship and music we’ve shared on campus.</p>
         </div>
-        <div class="events-grid">
-          <article class="event-card reveal">
-            <div class="event-art">
-              <img src="./assets/event-god-science.webp" width="864" height="600" alt="God, Science &amp; the Bible event poster, with white lettering on a dark star field." data-ko-alt="어두운 별빛 배경에 흰 글자가 적힌 ‘하나님, 과학 그리고 성경’ 행사 포스터." loading="lazy" decoding="async">
-            </div>
-            <h3 data-ko="하나님, 과학 그리고 성경">God, Science &amp; the Bible</h3>
-            <p data-ko="과학과 신앙, 하나님과 우주에 대해 함께 질문을 나눈 DGIST 공개 대화 모임입니다.">An open conversation at DGIST exploring questions about science, faith, God, and the universe.</p>
-          </article>
-          <article class="event-card reveal">
-            <div class="event-art">
-              <img src="./assets/event-music-session.webp" width="864" height="600" alt="Music Session Night programme from The CREW Times." data-ko-alt="‘뮤직 세션의 밤’을 소개하는 더 크루 타임스 안내지." loading="lazy" decoding="async">
-            </div>
-            <h3 data-ko="뮤직 세션의 밤">Music Session Night</h3>
-            <p data-ko="함께 찬양하고 이야기를 나누며 저녁 식사로 교제한 캠퍼스 모임입니다.">A campus evening of worship, music, and conversation over dinner.</p>
-          </article>
-          <article class="event-card reveal">
-            <div class="event-art">
-              <img src="./assets/event-campus-busking.webp" width="864" height="600" alt="CREW flyer excerpts pairing the words You are invited with a hand-drawn grand piano." data-ko-alt="‘You are invited’ 문구와 손으로 그린 그랜드 피아노를 담은 CREW 포스터 모음." loading="lazy" decoding="async">
-            </div>
-            <h3 data-ko="캠퍼스 버스킹">Campus busking</h3>
-            <p data-ko="DGIST 캠퍼스의 개방형 피아노에서 음악을 함께 나눴습니다.">We shared music at the open piano on the DGIST campus.</p>
-          </article>
-        </div>
+        <details class="fold reveal" id="events-fold" data-desktop-open>
+          <summary class="fold-summary">
+            <strong data-ko="지난 행사 포스터 보기">View the event posters</strong>
+            <span class="fold-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="fold-panel events-grid">
+            <article class="event-card reveal">
+              <a class="event-art" href="./assets/event-god-science.webp" target="_blank" rel="noopener noreferrer" aria-label="Enlarge the God, Science &amp; the Bible poster" data-ko-label="하나님, 과학 그리고 성경 포스터 크게 보기">
+                <img src="./assets/event-god-science.webp" width="864" height="600" alt="God, Science &amp; the Bible event poster, with white lettering on a dark star field." data-ko-alt="어두운 별빛 배경에 흰 글자가 적힌 ‘하나님, 과학 그리고 성경’ 행사 포스터." loading="lazy" decoding="async">
+              </a>
+              <div>
+                <h3 data-ko="하나님, 과학 그리고 성경">God, Science &amp; the Bible</h3>
+                <p data-ko="DGIST에서 과학과 신앙, 하나님과 우주에 대해 함께 질문하고 이야기를 나눴습니다.">An open conversation at DGIST exploring questions about science, faith, God, and the universe.</p>
+              </div>
+            </article>
+            <article class="event-card reveal">
+              <a class="event-art" href="./assets/event-music-session.webp" target="_blank" rel="noopener noreferrer" aria-label="Enlarge the Music Session Night poster" data-ko-label="뮤직 세션의 밤 포스터 크게 보기">
+                <img src="./assets/event-music-session.webp" width="864" height="600" alt="Music Session Night programme from The CREW Times." data-ko-alt="‘뮤직 세션의 밤’을 소개하는 더 크루 타임스 안내지." loading="lazy" decoding="async">
+              </a>
+              <div>
+                <h3 data-ko="뮤직 세션의 밤">Music Session Night</h3>
+                <p data-ko="캠퍼스에서 함께 찬양하고, 저녁을 먹으며 이야기를 나눈 모임입니다.">A campus evening of worship, music, and conversation over dinner.</p>
+              </div>
+            </article>
+            <article class="event-card reveal">
+              <a class="event-art" href="./assets/event-campus-busking.webp" target="_blank" rel="noopener noreferrer" aria-label="Enlarge the campus busking poster" data-ko-label="캠퍼스 버스킹 포스터 크게 보기">
+                <img src="./assets/event-campus-busking.webp" width="864" height="600" alt="CREW flyer excerpts pairing the words You are invited with a hand-drawn grand piano." data-ko-alt="‘You are invited’ 문구와 손으로 그린 그랜드 피아노를 담은 CREW 포스터 모음." loading="lazy" decoding="async">
+              </a>
+              <div>
+                <h3 data-ko="캠퍼스 버스킹">Campus busking</h3>
+                <p data-ko="DGIST 캠퍼스의 개방형 피아노에서 음악을 함께 나눴습니다.">We shared music at the open piano on the DGIST campus.</p>
+              </div>
+            </article>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -225,14 +272,20 @@
         </div>
         <div class="invitation reveal">
           <div id="gathering-details" tabindex="-1">
-            <p class="eyebrow" data-ko="매주 주일 · 오후 2시">Every Sunday · 2:00 PM</p>
+            <p class="eyebrow" data-ko="매주 주일 · 오후 2시 (한국 시간)">Every Sunday · 2:00 PM KST</p>
             <h3 data-ko="현풍성광교회">Hyeonpung Sung-gwang Church</h3>
             <p class="other-language" lang="ko" data-ko="Hyeonpung Sung-gwang Church" data-ko-lang="en">현풍성광교회</p>
             <address>
               <span data-ko="대구광역시 달성군 현풍읍 테크노북로 91 (42996)">91, Technobuk-ro, Hyeonpung-eup, Dalseong-gun, Daegu, South Korea, 42996</span>
-              <span lang="ko" data-ko="91, Technobuk-ro, Hyeonpung-eup, Dalseong-gun, Daegu, South Korea, 42996" data-ko-lang="en">대구광역시 달성군 현풍읍 테크노북로 91 (42996)</span>
+              <span class="address-alternate" lang="ko" data-ko="91, Technobuk-ro, Hyeonpung-eup, Dalseong-gun, Daegu, South Korea, 42996" data-ko-lang="en">대구광역시 달성군 현풍읍 테크노북로 91 (42996)</span>
             </address>
-            <a class="button button-ink" href="https://www.google.com/maps/dir/?api=1&amp;destination=%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C+%EB%8B%AC%EC%84%B1%EA%B5%B0+%ED%98%84%ED%92%8D%EC%9D%8D+%ED%85%8C%ED%81%AC%EB%85%B8%EB%B6%81%EB%A1%9C+91" target="_blank" rel="noopener noreferrer" data-ko="길 찾기">Get directions</a>
+            <p id="next-gathering" class="next-gathering" hidden>
+              <span data-ko="다음 예배">Next gathering</span> <time></time>
+            </p>
+            <div class="button-row">
+              <a class="button button-ink" href="https://www.google.com/maps/dir/?api=1&amp;destination=%EB%8C%80%EA%B5%AC%EA%B4%91%EC%97%AD%EC%8B%9C+%EB%8B%AC%EC%84%B1%EA%B5%B0+%ED%98%84%ED%92%8D%EC%9D%8D+%ED%85%8C%ED%81%AC%EB%85%B8%EB%B6%81%EB%A1%9C+91" target="_blank" rel="noopener noreferrer" data-ko="길 찾기">Get directions</a>
+              <button type="button" id="add-calendar" class="button button-outline-ink" hidden data-ko="캘린더에 추가">Add to calendar</button>
+            </div>
           </div>
         </div>
       </div>
@@ -247,31 +300,38 @@
             <em data-ko="함께 기도할까요?">pray for you?</em>
           </h2>
           <p class="other-language" lang="ko" data-ko="How can we pray for you?" data-ko-lang="en">무엇을 위해 함께 기도할까요?</p>
-          <p data-ko="어떤 상황에 있든 혼자 모든 것을 감당하지 않아도 됩니다. 어려움을 겪고 있거나 중요한 결정을 앞두고 있을 때, 또는 감사한 일이 있을 때 함께 기도하겠습니다.">Whatever you’re going through, you don’t have to carry it alone. We’d be glad to pray with you through a challenge, a big decision, or a moment of gratitude.</p>
-          <p data-ko="기도 제목이나 CREW에 전하고 싶은 이야기를 편하게 나눠 주세요. 이름은 적지 않으셔도 됩니다.">Share a prayer request or write CREW a message. You’re welcome to leave your name blank.</p>
+          <p data-ko="어떤 상황에 있든 혼자 모든 것을 감당하지 않아도 됩니다. 어려움을 겪고 있거나 중요한 결정을 앞두고 있을 때, 또는 감사한 일이 있을 때 함께 기도하겠습니다.">Whatever you’re carrying, you can share it with us. We’d be glad to pray with you through a challenge, a big decision, or a moment of gratitude.</p>
         </div>
-        <form id="message-form" class="message-form reveal" method="post" aria-describedby="form-privacy">
-          <fieldset class="kind-field">
-            <legend data-ko="어떤 이야기를 나누고 싶으세요?">What would you like to share?</legend>
-            <div class="kind-options">
-              <label><input type="radio" name="kind" value="prayer" checked><span data-ko="기도 제목">Prayer request</span></label>
-              <label><input type="radio" name="kind" value="message"><span data-ko="CREW에 보내는 메시지">Message to CREW</span></label>
-            </div>
-          </fieldset>
-          <div class="field">
-            <label for="sender-name" data-ko="이름 (선택)">Name (optional)</label>
-            <input id="sender-name" name="senderName" autocomplete="name" maxlength="100">
+        <details class="fold prayer-fold reveal" id="prayer-fold" data-desktop-open>
+          <summary class="fold-summary">
+            <strong data-ko="기도 제목이나 메시지 쓰기">Write a prayer request or message</strong>
+            <span class="fold-icon" aria-hidden="true"></span>
+          </summary>
+          <div class="fold-panel">
+            <form id="message-form" class="message-form" method="post" tabindex="-1" aria-labelledby="prayer-title" aria-describedby="form-privacy">
+              <fieldset class="kind-field">
+                <legend data-ko="어떤 이야기를 나누고 싶으세요?">What would you like to share?</legend>
+                <div class="kind-options">
+                  <label><input type="radio" name="kind" value="prayer" checked><span data-ko="기도 제목">Prayer request</span></label>
+                  <label><input type="radio" name="kind" value="message"><span data-ko="CREW에 보내는 메시지">Message to CREW</span></label>
+                </div>
+              </fieldset>
+              <div class="field">
+                <label for="sender-name" data-ko="이름 (선택)">Name (optional)</label>
+                <input id="sender-name" name="senderName" autocomplete="name" maxlength="100">
+              </div>
+              <label class="check-label"><input type="checkbox" name="anonymous"><span data-ko="익명으로 보내기">Send anonymously</span></label>
+              <div class="field">
+                <label for="message-body" id="message-label" data-ko="기도 제목">Prayer request</label>
+                <textarea id="message-body" name="body" rows="5" maxlength="5000" required></textarea>
+              </div>
+              <p id="form-privacy" class="form-privacy" data-ko="보내 주신 내용은 CREW의 담당자 한 사람만 볼 수 있습니다.">Only CREW’s designated inbox owner can read what you send.</p>
+              <p id="form-status" class="form-status" role="status"></p>
+              <button type="submit" class="button button-ink" disabled data-ko="보내기">Send privately</button>
+              <noscript><p class="form-status" lang="en">Enable JavaScript to send a message.</p></noscript>
+            </form>
           </div>
-          <label class="check-label"><input type="checkbox" name="anonymous"><span data-ko="익명으로 보내기">Send anonymously</span></label>
-          <div class="field">
-            <label for="message-body" id="message-label" data-ko="기도 제목">Prayer request</label>
-            <textarea id="message-body" name="body" rows="5" maxlength="5000" required></textarea>
-          </div>
-          <p id="form-privacy" class="form-privacy" data-ko="보내주신 내용은 CREW의 담당자 한 사람만 읽을 수 있습니다.">Only CREW’s designated inbox owner can read what you send.</p>
-          <p id="form-status" class="form-status" role="status" aria-live="polite" hidden></p>
-          <button type="submit" class="button button-ink" disabled data-ko="보내기">Send privately</button>
-          <noscript><p class="form-status" lang="en">Enable JavaScript to send a message.</p></noscript>
-        </form>
+        </details>
       </div>
     </section>
 
@@ -280,7 +340,7 @@
         <div>
           <p class="section-kicker"><span class="spark" aria-hidden="true">✧</span><span data-ko="CREW와 함께">Connect with CREW</span></p>
           <h2 id="connect-title" class="display-heading" data-ko="CREW와 계속 소통해요">Let’s stay connected.</h2>
-          <p data-ko="단체방에서 인사를 나누고 궁금한 점을 물어보세요. 인스타그램에서 CREW의 모임과 활동 소식을 만나실 수 있습니다.">Say hello in the group, ask a question, or follow CREW to see what’s coming up.</p>
+          <p data-ko="카카오톡 단체방에서 인사를 나누고 궁금한 점을 물어보세요. 인스타그램에서 CREW의 모임과 활동 소식을 만나실 수 있습니다.">Say hello or ask a question in the KakaoTalk group. Follow CREW on Instagram for upcoming gatherings.</p>
         </div>
         <div class="social-links">
           <a class="social-kakao" href="https://invite.kakao.com/tc/sabpC7He5t" target="_blank" rel="noopener noreferrer">
@@ -312,6 +372,9 @@
           <a href="#gathering-details" data-ko="주일 예배 · 오후 2시">Sunday worship · 2:00 PM</a>
           <a href="https://invite.kakao.com/tc/sabpC7He5t" target="_blank" rel="noopener noreferrer" data-ko="카카오톡 단체방 참여">Join the KakaoTalk group</a>
           <a href="https://www.instagram.com/english.worship.dg/" target="_blank" rel="noopener noreferrer" data-ko="인스타그램 팔로우">Follow on Instagram</a>
+          <button type="button" id="share-site" class="footer-share" hidden data-ko="크리스마스 인사 공유하기">Share this Christmas greeting</button>
+          <p id="share-status" class="share-status" role="status"></p>
+          <input id="share-url" type="url" readonly hidden aria-label="Link to share" data-ko-label="공유할 링크">
           <a href="#home" data-ko="맨 위로">Back to top</a>
         </div>
       </div>

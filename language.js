@@ -3,7 +3,7 @@ const translations = [];
 const languageKey = "crew-christmas-language";
 const englishTitle = document.title;
 
-for (const [suffix, attr] of [["", null], ["-label", "aria-label"], ["-alt", "alt"], ["-lang", "lang"]]) {
+for (const [suffix, attr] of [["", null], ["-label", "aria-label"], ["-alt", "alt"], ["-lang", "lang"], ["-href", "href"]]) {
   for (const element of document.querySelectorAll(`[data-ko${suffix}]`)) {
     translations.push({
       element,

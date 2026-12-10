@@ -1,9 +1,35 @@
 import { backendReady, backendRequest } from "./backend.js";
 import { chooseText, initializeLanguage } from "./language.js";
+import { initializeVisitTools } from "./visit.js";
 
 const menu = document.querySelector(".menu-button");
 const nav = document.querySelector("#site-nav");
 const header = document.querySelector(".site-header");
+const motionPreference = matchMedia("(prefers-reduced-motion: reduce)");
+
+function openEnclosingFold(target) {
+  const fold = target?.closest("details");
+  if (!fold || fold === target || fold.open) return false;
+  fold.open = true;
+  return true;
+}
+
+const wideLayout = matchMedia("(min-width: 961px) and (hover: hover)");
+const desktopFolds = document.querySelectorAll("[data-desktop-open]");
+function setFoldDefaults() {
+  for (const fold of desktopFolds) {
+    if (wideLayout.matches || !fold.contains(document.activeElement)) fold.open = wideLayout.matches;
+  }
+}
+
+setFoldDefaults();
+wideLayout.addEventListener("change", setFoldDefaults);
+function revealHashTarget() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (openEnclosingFold(target)) requestAnimationFrame(() => target.scrollIntoView());
+}
+window.addEventListener("hashchange", revealHashTarget);
+revealHashTarget();
 
 function setMenu(open) {
   menu.setAttribute("aria-expanded", String(open));
@@ -31,11 +57,13 @@ document.addEventListener("keydown", (event) => {
 });
 document.addEventListener("click", (event) => {
   if (!header.contains(event.target)) setMenu(false);
+  const link = event.target.closest('a[href^="#"]');
+  if (link) openEnclosingFold(document.getElementById(link.hash.slice(1)));
 });
 matchMedia("(max-width: 850px)").addEventListener("change", () => setMenu(false));
 
 const revealItems = document.querySelectorAll(".reveal");
-if (typeof IntersectionObserver !== "undefined" && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+if (typeof IntersectionObserver !== "undefined" && !motionPreference.matches) {
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
@@ -44,11 +72,43 @@ if (typeof IntersectionObserver !== "undefined" && !matchMedia("(prefers-reduced
     }
   }, { threshold: 0.075 });
   for (const item of revealItems) {
-    if (item.getBoundingClientRect().top <= innerHeight) continue;
+    if (!item.closest("details:not([open]) > .fold-panel") && item.getBoundingClientRect().top <= innerHeight) continue;
     item.classList.add("pending");
     observer.observe(item);
   }
 }
+
+const hero = document.querySelector(".hero");
+const parallaxLayers = [
+  [hero.querySelector(".hero-picture"), 72],
+  [hero.querySelector(".hero-sky"), 40],
+  [hero.querySelector(".hero-content"), 14],
+];
+let heroHeight = hero.offsetHeight;
+let parallaxFrame = 0;
+
+function queueParallax() {
+  if (motionPreference.matches || parallaxFrame || scrollY > heroHeight + header.offsetHeight) return;
+  parallaxFrame = requestAnimationFrame(() => {
+    parallaxFrame = 0;
+    if (motionPreference.matches) return;
+    const progress = Math.min(1, Math.max(0, scrollY / heroHeight));
+    for (const [layer, distance] of parallaxLayers) {
+      layer.style.setProperty("--parallax-y", `${progress * distance}px`);
+    }
+  });
+}
+
+function measureHero() {
+  heroHeight = hero.offsetHeight;
+  queueParallax();
+}
+
+window.addEventListener("scroll", queueParallax, { passive: true });
+window.addEventListener("resize", measureHero);
+motionPreference.addEventListener("change", queueParallax);
+if (typeof ResizeObserver !== "undefined") new ResizeObserver(measureHero).observe(hero);
+queueParallax();
 
 const form = document.querySelector("#message-form");
 const submit = form.querySelector('button[type="submit"]');
@@ -74,17 +134,27 @@ function updateForm() {
   senderName.disabled = anonymous.checked || isSending;
   submit.disabled = isSending || !backendReady;
   submit.textContent = isSending ? chooseText("Sending…", "보내는 중…") : chooseText("Send privately", "보내기");
-  status.hidden = !feedbackKey;
-  if (feedbackKey) {
-    status.textContent = chooseText(...feedback[feedbackKey]);
-    status.dataset.state = feedbackKey === "empty" ? "error" : feedbackKey;
-  }
+  const note = feedbackKey ? chooseText(...feedback[feedbackKey]) : "";
+  if (status.textContent !== note) status.textContent = note;
+  status.dataset.state = feedbackKey === "empty" ? "error" : feedbackKey ?? "";
 }
 
 form.addEventListener("change", updateForm);
-body.addEventListener("input", () => body.setCustomValidity(""));
-document.addEventListener("crewlanguagechange", () => {
+body.addEventListener("input", () => {
   body.setCustomValidity("");
+  if (["empty", "success", "error"].includes(feedbackKey)) {
+    feedbackKey = null;
+    updateForm();
+  }
+});
+body.addEventListener("invalid", () => {
+  if (body.value.trim()) return;
+  feedbackKey = "empty";
+  body.setCustomValidity(chooseText(...feedback.empty));
+  updateForm();
+});
+document.addEventListener("crewlanguagechange", () => {
+  body.setCustomValidity(feedbackKey === "empty" ? chooseText(...feedback.empty) : "");
   updateForm();
 });
 
@@ -92,10 +162,8 @@ form.addEventListener("submit", async (event) => {
   event.preventDefault();
   if (isSending || !backendReady) return;
   if (!body.value.trim()) {
-    feedbackKey = "empty";
     body.setCustomValidity(chooseText(...feedback.empty));
     body.reportValidity();
-    updateForm();
     return;
   }
 
@@ -131,4 +199,5 @@ form.addEventListener("submit", async (event) => {
 });
 
 document.documentElement.classList.add("interactive");
+initializeVisitTools();
 initializeLanguage();

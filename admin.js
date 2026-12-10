@@ -32,9 +32,8 @@ let loginFeedback = backendReady ? null : "setup";
 let inboxFeedback = null;
 
 function showStatus(element, key) {
-  element.hidden = !key;
-  if (!key) return;
-  element.textContent = chooseText(...messages[key]);
+  const text = key ? chooseText(...messages[key]) : "";
+  if (element.textContent !== text) element.textContent = text;
   element.dataset.state = ["invalid", "denied", "retry"].includes(key) ? "error" : "";
 }
 
@@ -114,7 +113,9 @@ async function fetchInbox(older = false) {
     inboxFeedback = "retry";
     showStatus(inboxStatus, inboxFeedback);
   } finally {
-    [refresh, more].forEach((button) => { button.disabled = false; });
+    if (accessToken === token) {
+      [refresh, more].forEach((button) => { button.disabled = false; });
+    }
   }
 }
 
@@ -153,8 +154,10 @@ login.addEventListener("submit", async (event) => {
     loginFeedback = null;
     login.hidden = true;
     inbox.hidden = false;
-    refresh.focus();
     await fetchInbox();
+    if (accessToken === token && document.activeElement === document.body) {
+      refresh.focus();
+    }
   } catch {
     if (token) revokeSession(token);
     loginFeedback = "invalid";
